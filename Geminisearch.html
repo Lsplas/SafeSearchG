@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSearchG | Ultimate Dashboard</title>
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            /* Default Theme (Gemini Blue) */
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --accent-color: #00d2ff;
+            --text-color: #ffffff;
+            --card-hover: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Pitch Black Theme */
+        [data-theme="black"] {
+            --bg-gradient: linear-gradient(#000000, #111111);
+            --glass-bg: #1a1a1a;
+            --glass-border: #333333;
+            --accent-color: #ffffff;
+            --text-color: #e0e0e0;
+            --card-hover: #2a2a2a;
+        }
+
+        /* Matrix Green Theme */
+        [data-theme="matrix"] {
+            --bg-gradient: radial-gradient(circle, #0d1117 0%, #000000 100%);
+            --glass-bg: rgba(0, 255, 0, 0.05);
+            --glass-border: rgba(0, 255, 0, 0.3);
+            --accent-color: #00ff41;
+            --text-color: #00ff41;
+            --card-hover: rgba(0, 255, 0, 0.15);
+        }
+
+        /* Deep Ocean Theme */
+        [data-theme="ocean"] {
+            --bg-gradient: linear-gradient(to bottom, #001f3f, #001122);
+            --glass-bg: rgba(0, 100, 255, 0.1);
+            --glass-border: rgba(0, 100, 255, 0.2);
+            --accent-color: #7FDBFF;
+            --text-color: #e0f7ff;
+            --card-hover: rgba(0, 100, 255, 0.25);
+        }
+
+        /* Sunset Fire Theme */
+        [data-theme="sunset"] {
+            --bg-gradient: linear-gradient(45deg, #4b1212, #2c0000);
+            --glass-bg: rgba(255, 80, 0, 0.1);
+            --glass-border: rgba(255, 80, 0, 0.3);
+            --accent-color: #ffaa00;
+            --text-color: #fff0f0;
+            --card-hover: rgba(255, 80, 0, 0.2);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.5s ease;
+        }
+
+        /* --- HEADER & CLOCK --- */
+        header {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            position: relative;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        #clock {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* --- THEME TOGGLE BUTTON --- */
+        .theme-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .theme-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        /* --- SEARCH BAR --- */
+        .search-container {
+            width: 90%;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-color);
+            backdrop-filter: blur(10px);
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box; 
+        }
+
+        .search-box:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-color);
+            opacity: 0.6;
+        }
+
+        /* --- GRID & CARDS --- */
+        .section-title {
+            width: 90%;
+            max-width: 1000px;
+            text-align: left;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 5px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+            padding-bottom: 50px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: var(--card-hover);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+    </style>
+</head>
+<body data-theme="default">
+
+    <button class="theme-btn" onclick="cycleTheme()">🎨 Change Theme</button>
+
+    <header>
+        <h1>SafeSearchG</h1>
+        <div id="clock">Loading System...</div>
+    </header>
+
+    <div class="search-container">
+        <form action="https://duckduckgo.com/" method="get">
+            <input type="text" name="q" class="search-box" placeholder="Search the web..." autocomplete="off">
+        </form>
+    </div>
+
+    <div class="section-title">Education</div>
+    <div class="grid-container">
+        <a href="https://www.ixl.com" class="card">
+            <span class="icon">📊</span>
+            <span class="label">IXL</span>
+        </a>
+        <a href="https://scratch.mit.edu" class="card">
+            <span class="icon">🐱</span>
+            <span class="label">Scratch</span>
+        </a>
+        <a href="https://www.khanacademy.org" class="card">
+            <span class="icon">🎓</span>
+            <span class="label">Khan Acad</span>
+        </a>
+        <a href="https://www.wikipedia.org" class="card">
+            <span class="icon">🌍</span>
+            <span class="label">Wikipedia</span>
+        </a>
+         <a href="https://classroom.google.com" class="card">
+            <span class="icon">🏫</span>
+            <span class="label">Classroom</span>
+        </a>
+    </div>
+
+    <div class="section-title">Entertainment</div>
+    <div class="grid-container">
+        <a href="https://www.netflix.com" class="card">
+            <span class="icon">🍿</span>
+            <span class="label">Netflix</span>
+        </a>
+        <a href="https://www.yahoo.com" class="card">
+            <span class="icon">📰</span>
+            <span class="label">Yahoo</span>
+        </a>
+        <a href="https://github.com" class="card">
+            <span class="icon">🐙</span>
+            <span class="label">GitHub</span>
+        </a>
+        <a href="https://www.spotify.com" class="card">
+            <span class="icon">🎵</span>
+            <span class="label">Spotify</span>
+        </a>
+    </div>
+
+    <div class="section-title">Games</div>
+    <div class="grid-container">
+        <a href="https://www.minecraft.net" class="card">
+            <span class="icon">⛏️</span>
+            <span class="label">Minecraft</span>
+        </a>
+        <a href="https://poki.com" class="card">
+            <span class="icon">🕹️</span>
+            <span class="label">Poki Games</span>
+        </a>
+        <a href="https://www.chess.com" class="card">
+            <span class="icon">♟️</span>
+            <span class="label">Chess.com</span>
+        </a>
+        <a href="https://www.roblox.com" class="card">
+            <span class="icon">🧱</span>
+            <span class="label">Roblox</span>
+        </a>
+    </div>
+
+    <script>
+        // --- CLOCK FUNCTION ---
+        function updateClock() {
+            const now = new Date();
+            const options = { weekday: 'long', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('clock').innerText = now.toLocaleDateString('en-US', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- THEME SWITCHER LOGIC ---
+        const themes = ['default', 'black', 'matrix', 'ocean', 'sunset'];
+        let currentThemeIndex = 0;
+
+        function cycleTheme() {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            const newTheme = themes[currentThemeIndex];
+            document.body.setAttribute('data-theme', newTheme);
+            
+            // Optional: Save preference to browser storage
+            localStorage.setItem('safeSearchTheme', newTheme);
+        }
+
+        // Load saved theme on startup
+        const savedTheme = localStorage.getItem('safeSearchTheme');
+        if (savedTheme && themes.includes(savedTheme)) {
+            document.body.setAttribute('data-theme', savedTheme);
+            currentThemeIndex = themes.indexOf(savedTheme);
+        }
+    </script>
+
+</body>
+</html>
